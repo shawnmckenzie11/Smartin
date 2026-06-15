@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="MailApp">
+  <Id>964c7811-db62-4f36-9b8c-fcdb9cf05d65</Id>
+  <Version>1.0.0</Version>
+  <ProviderName>Smartin Labs</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Smartin — Smart Lab Tech"/>
+  <Description DefaultValue="Send emails to your AI lab assistant for ordering, compliance, and scheduling tasks."/>
+  
+  <!-- CRITICAL: ReadItem permission only — no mailbox-wide access -->
+  <Permissions>ReadItem</Permissions>
+  
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://smartinplugin.mckenzian.com/taskpane.html"/>
+        <RequestedHeight>450</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  
+  <ExtensionPoint xsi:type="MessageReadCommandSurface">
+    <OfficeTab id="TabDefault">
+      <Group id="smartin.group">
+        <Label resid="GroupLabel"/>
+        <Control xsi:type="Button" id="smartin.SendButton">
+          <Label resid="SendButtonLabel"/>
+          <Supertip>
+            <Title resid="SendButtonTitle"/>
+            <Description resid="SendButtonDesc"/>
+          </Supertip>
+          <Icon>
+            <bt:Image size="16" resid="Icon16"/>
+            <bt:Image size="32" resid="Icon32"/>
+            <bt:Image size="80" resid="Icon80"/>
+          </Icon>
+          <Action xsi:type="ShowTaskpane">
+            <TaskpaneId>smartin.taskpane</TaskpaneId>
+            <SourceLocation resid="TaskpaneUrl"/>
+          </Action>
+        </Control>
+      </Group>
+    </OfficeTab>
+  </ExtensionPoint>
+  
+  <Resources>
+    <bt:Strings>
+      <bt:String id="GroupLabel" DefaultValue="Smartin"/>
+      <bt:String id="SendButtonLabel" DefaultValue="Send to Smartin"/>
+      <bt:String id="SendButtonTitle" DefaultValue="Process with Smartin"/>
+      <bt:String id="SendButtonDesc" DefaultValue="Send this email to your Smartin Lab Assistant for automation."/>
+    </bt:Strings>
+    <bt:Urls>
+      <bt:Url id="TaskpaneUrl" DefaultValue="https://smartinplugin.mckenzian.com/taskpane.html"/>
+    </bt:Urls>
+    <bt:Images>
+      <bt:Image id="Icon16" DefaultValue="https://smartinplugin.mckenzian.com/assets/smartin-icon-16.png"/>
+      <bt:Image id="Icon32" DefaultValue="https://smartinplugin.mckenzian.com/assets/smartin-icon-32.png"/>
+      <bt:Image id="Icon80" DefaultValue="https://smartinplugin.mckenzian.com/assets/smartin-icon-80.png"/>
+    </bt:Images>
+  </Resources>
+</OfficeApp>
